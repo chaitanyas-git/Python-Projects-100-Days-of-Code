@@ -1,0 +1,5 @@
+amazon | johndoe@gmail.com | 123456
+twitter | johndoe@gmail.com | qwerty
+rerere | johndoe@gmail.com | mmam
+infwoni | johndoe@gmail.com | odfke
+samsung | johndoe@gmail.com | kcsk
