@@ -1,50 +1,40 @@
-# Python
+# Python caches / bytecode
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+
+# packaging / build
 *.egg-info/
 *.egg
 *.whl
-*.manifest
-*.spec
-
-# Virtual environments
-venv/
-.env
-.venv/
-env/
-ENV/
-
-# PyCharm / IntelliJ
-.idea/
-*.iml
-workspace.xml
-*.pycharm.meta
-
-# VS Code
-.vscode/
-
-# Test / tooling
-.pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-
-# Distribution / packaging
 dist/
 build/
-pip-wheel-metadata/
 
-# OS and misc
+# virtualenvs / env files
+venv/
+env/
+.venv/
+.env
+# user requested: ignore all .txt files
+*.txt
+
+# PyCharm / IDE files
+.idea/
+*.iml
+*.pycharm.meta
+
+# OS
 .DS_Store
 Thumbs.db
 
-# secrets / local configs
-secrets.h
+# Local secret files (never commit actual keys)
 secrets.local
+secrets.h
 config/*.secret
-*.pem
 
-# Ignore the Capstone project folder (do not commit it)
+# Specific project folders to ignore (exact names, with spaces)
+Udemy course/
+user input with function/
 Capstone Project/
+
