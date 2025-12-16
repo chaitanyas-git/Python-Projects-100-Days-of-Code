@@ -4,10 +4,14 @@ import requests
 from bs4 import BeautifulSoup
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
-spotify_client_ID = "c4bc472462944b16a813853763d164a0"
-spotify_client_secret = "5e668c06c4fb4cddb7fffc34ee987b2b"
-redirect_uri = "http://example.com"
+spotify_client_ID = os.environ.get("SPOTIFY_CLIENT_ID")
+spotify_client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
+redirect_uri = os.environ.get("REDIRECT_URI")
+username = os.environ.get("USERNAME")
 
 
 auth_manager = spotipy.oauth2.SpotifyOAuth(
@@ -15,7 +19,7 @@ auth_manager = spotipy.oauth2.SpotifyOAuth(
     client_secret=spotify_client_secret,
     redirect_uri=redirect_uri,
     scope="playlist-modify-private",
-    username="cars cs",
+    username=username,
     show_dialog=True,
     cache_path="token.txt"
 

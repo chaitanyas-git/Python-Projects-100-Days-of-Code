@@ -2,18 +2,21 @@ import requests
 import json
 import smtplib
 from email.message import EmailMessage
-
+import os
+from dotenv import load_dotenv
+load_dotenv()
 #smtp
-my_email = "csv821@gmail.com"
-my_password = "gvxe qhsu dreu pgrp"
+my_email = os.environ.get("MY_EMAIL_ID")
+my_password = os.environ.get("MY_PASSWORD")
+to_email = os.environ.get("TO_EMAIL")
 
 STOCK_NAME = "TSLA"
 COMPANY_NAME = "Tesla Inc"
 
 STOCK_ENDPOINT = "https://www.alphavantage.co/query"
 NEWS_ENDPOINT = "https://newsapi.org/v2/everything"
-stock_api_key = "CF0B9SYO1QD8B8KC"
-news_api_key = "ec8e5c4e089b46d59e1243207c685fd0"
+stock_api_key = os.environ.get("STOCK_API_KEY")
+news_api_key = os.environ.get("NEWS_API_KEY")
 stock_parameters = {
     "function":"TIME_SERIES_DAILY",
     "symbol":STOCK_NAME,
@@ -84,7 +87,7 @@ if percentage_diff > 1:
             msg.set_content(f"{article}")
             msg["Subject"] = f"{STOCK_NAME}: {up_down}{percentage_diff}%"
             msg["From"] = my_email
-            msg["To"] = "csv821@yahoo.com"
+            msg["To"] = to_email
             connection.starttls()
             connection.login(user=my_email, password= my_password)
             connection.send_message(msg)

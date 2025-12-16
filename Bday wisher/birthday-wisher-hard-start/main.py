@@ -3,10 +3,13 @@ import datetime as dt
 import pandas as pd
 import random
 import smtplib
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 #smtp
-my_email = "csv821@gmail.com"
-password = "gvxe qhsu dreu pgrp"
+my_email = os.environ.get("MY_EMAIL_ID")
+password = os.environ.get("MY_PASSWORD")
 
 
 now = datetime.datetime.now()
